@@ -402,30 +402,30 @@
         \end{subbox}
 
         \vspace{7pt}
-        \begin{minipage}[t]{0.610\linewidth}
+        \begin{minipage}[t]{0.610\linewidth}\vspace{0pt}
             \begin{subbox}
-                {\fontsize{10.0}{12.2}\selectfont \textbf{Algorithm 1: MIS Dynamic Programming on $T(G)$}}\par\vspace{3pt}
-                {\fontsize{8.7}{11.3}\selectfont
-                \textbf{1:} $BEST[0] \leftarrow 0$; $DP[1][r] \leftarrow 1$; $BEST[1] \leftarrow 1$ \algstep{Base case at root $r$}\\
-                \textbf{2:} Construct $PREFIX[1]$ from $DP[1]$ \algstep{Initialize root prefix-max}\\
-                \textbf{3:} \textbf{for} $i = 2$ \textbf{to} $h$ \textbf{do} \algstep{Iterate distance levels top-down}\\
-                \textbf{4:} \quad \textbf{for each} $v \in L_i$ left-to-right \textbf{do} \algstep{Process left-to-right}\\
-                \textbf{5:} \quad\quad $p \leftarrow parent(v); \; k \leftarrow pos(p)$ \algstep{Parent and rank in $L_{i-1}$}\\
-                \textbf{6:} \quad\quad $DP[i][v] \leftarrow 1 + \max\{BEST[i-2], PREFIX[i-1][k-1]\}$ \algstep{Optimal non-adj.}\\
-                \textbf{7:} \quad Construct $PREFIX[i]$ from $DP[i]$ \algstep{Compute prefix-max in $\mathcal{O}(|L_i|)$}\\
-                \textbf{8:} \quad $BEST[i] \leftarrow \max\{BEST[i-1], \max_{v \in L_i} DP[i][v]\}$ \algstep{Running optimum}\\
+                {\fontsize{10.0}{12.2}\selectfont \textbf{Algorithm 1: MIS Dynamic Programming on $T(G)$}}\par\vspace{3.5pt}
+                {\fontsize{8.9}{11.8}\selectfont
+                \textbf{1:} $BEST[0] \leftarrow 0$; $DP[1][r] \leftarrow 1$; $BEST[1] \leftarrow 1$ \algstep{Base case at root $r$}\\[1.5pt]
+                \textbf{2:} Construct $PREFIX[1]$ from $DP[1]$ \algstep{Initialize root prefix-max}\\[1.5pt]
+                \textbf{3:} \textbf{for} $i = 2$ \textbf{to} $h$ \textbf{do} \algstep{Iterate distance levels top-down}\\[1.5pt]
+                \textbf{4:} \quad \textbf{for each} $v \in L_i$ left-to-right \textbf{do} \algstep{Process left-to-right}\\[1.5pt]
+                \textbf{5:} \quad\quad $p \leftarrow parent(v); \; k \leftarrow pos(p)$ \algstep{Parent and rank in $L_{i-1}$}\\[1.5pt]
+                \textbf{6:} \quad\quad $DP[i][v] \leftarrow 1 + \max\{BEST[i-2], PREFIX[i-1][k-1]\}$ \algstep{Optimal non-adj.}\\[1.5pt]
+                \textbf{7:} \quad Construct $PREFIX[i]$ from $DP[i]$ \algstep{Compute prefix-max in $\mathcal{O}(|L_i|)$}\\[1.5pt]
+                \textbf{8:} \quad $BEST[i] \leftarrow \max\{BEST[i-1], \max_{v \in L_i} DP[i][v]\}$ \algstep{Running optimum}\\[1.5pt]
                 \textbf{9:} \textbf{return} $BEST[h]$ \algstep{Return exact $\alpha(G)$ in optimal $\mathcal{O}(n)$}
-                }\par\vspace{3.5pt}
-                {\fontsize{8.7}{11.3}\selectfont
+                }\par\vspace{4.5pt}
+                {\fontsize{8.8}{11.5}\selectfont
                 $\bullet$ \textbf{Exact Linear Complexity:} $\mathcal{O}(n)$ time, $\mathcal{O}(n)$ space; optimal without heavy search trees.\\[1.5pt]
                 $\bullet$ \textbf{Prefix Accumulation:} Eliminates interval trees, achieving instant $\mathcal{O}(1)$ predecessor queries.
                 }
             \end{subbox}
         \end{minipage}
         \hfill
-        \begin{minipage}[t]{0.375\linewidth}
+        \begin{minipage}[t]{0.375\linewidth}\vspace{0pt}
             \centering
-            \includegraphics[width=\linewidth, height=7.2cm, keepaspectratio]{poster/figures/fig_mis_dp.pdf}\par
+            \includegraphics[width=\linewidth, height=7.4cm, keepaspectratio]{poster/figures/fig_mis_dp.pdf}\par
             \vspace{2pt}
             {\centering {\fontsize{8.2}{9.8}\selectfont \color{textMuted} \textbf{Figure 4:} MIS DP transitions across levels.}\par}
         \end{minipage}
