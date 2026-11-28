@@ -334,9 +334,9 @@
     \begin{posterbox}{4. Dynamic Maximal Clique Maintenance}
 
         \begin{minipage}[t]{0.485\linewidth}
-            {\fontsize{11.5}{14.0}\selectfont \textbf{\color{accentBlue}A. Incremental Maintenance}}\par\vspace{3pt}
-            {\fontsize{9.6}{12.4}\selectfont
-            \begin{itemize}\setlength{\itemsep}{3.5pt}
+            {\fontsize{10.5}{13.0}\selectfont \textbf{\color{accentBlue}A. Incremental Maintenance}}\par\vspace{3pt}
+            {\fontsize{9.5}{12.5}\selectfont
+            \begin{itemize}\setlength{\itemsep}{3.2pt}
                 \item \textbf{Arbitrary Insertion:} New interval $x = [l_x, r_x]$ inserted at arbitrary topological position.
                 \item \textbf{Dual Representation:} Children maintained in ordered index ($\mathcal{O}(\log n)$ search) and doubly-linked list ($\mathcal{O}(1)$ splicing).
                 \item \textbf{Descriptor Invariant:} $C(p)$ extended $\iff x$ is new rightmost child ($c(p) \leftarrow x$); interior insertions spliced in $\mathcal{O}(1)$ without changing $C(p)$ ($\Delta \le 1$).
@@ -346,9 +346,9 @@
         \end{minipage}
         \hfill
         \begin{minipage}[t]{0.485\linewidth}
-            {\fontsize{11.5}{14.0}\selectfont \textbf{\color{accentRed}B. Decremental Maintenance}}\par\vspace{3pt}
-            {\fontsize{9.6}{12.4}\selectfont
-            \begin{itemize}\setlength{\itemsep}{3.5pt}
+            {\fontsize{10.5}{13.0}\selectfont \textbf{\color{accentRed}B. Decremental Maintenance}}\par\vspace{3pt}
+            {\fontsize{9.5}{12.5}\selectfont
+            \begin{itemize}\setlength{\itemsep}{3.2pt}
                 \item \textbf{Leaf Deletion:} Right boundary contracts to prior child; descriptor $C(p(u))$ modified or removed ($\Delta \le 1$).
                 \item \textbf{Internal Parent Deletion:} Former children are adopted by $v$, the \textbf{right sibling of the predecessor} ($p(w) \leftarrow v$).
                 \item \textbf{Affected Descriptors:} $C(u)$ removed; $C(v)$ extended; parent $C(p(u))$ updated $\iff u = c(p(u))$.
@@ -358,18 +358,18 @@
             }
         \end{minipage}
 
-        \vspace{8pt}
+        \vspace{9pt}
         {\centering
-        \includegraphics[width=0.98\linewidth, height=7.6cm, keepaspectratio]{poster/figures/fig_dynamic_adoption.pdf}\par
-        \vspace{4pt}
-        {\fontsize{8.8}{10.6}\selectfont \color{textMuted} \textbf{Figure 3:} Decremental vertex deletion and sibling child adoption in $T(G)$, bounding descriptor updates to $\le 3$.}\par
+        \includegraphics[width=0.98\linewidth, height=7.8cm, keepaspectratio]{poster/figures/fig_dynamic_adoption.pdf}\par
+        \vspace{2.5pt}
+        {\fontsize{8.5}{10.2}\selectfont \color{textMuted} \textbf{Figure 3:} Decremental vertex deletion and sibling child adoption in $T(G)$, bounding descriptor updates to $\le 3$.}\par
         }
 
-        \vspace{8pt}
+        \vspace{6pt}
         \begin{subbox}
-            {\fontsize{10.5}{12.8}\selectfont \textbf{Dynamic Invariant Guarantees:}}\par\vspace{3.5pt}
+            {\fontsize{10.0}{12.2}\selectfont \textbf{Dynamic Invariant Guarantees:}}\par\vspace{2.5pt}
             {\fontsize{9.4}{12.2}\selectfont
-            \begin{itemize}\setlength{\itemsep}{3.5pt}
+            \begin{itemize}\setlength{\itemsep}{3.2pt}
                 \item \textbf{Contiguity Preservation:} The canonical parent assignment guarantees that children sets $\text{children}(p) = [c_1(p), c_k(p)]$ remain contiguous under all updates.
                 \item \textbf{Strict Invariant Bounds:} Online vertex insertion induces $\Delta \le 1$ descriptor modification; vertex deletion induces $\Delta \le 3$ modifications (strictly tight, no cascading recalculations).
                 \item \textbf{Sub-Microsecond Latency:} Deterministic bounds enable sub-microsecond updates ($0.34 - 1.32\ \mu\text{s}$), outperforming static recomputation by up to $912\times$.
@@ -378,34 +378,34 @@
         \end{subbox}
     \end{posterbox}
 
-    \vspace{26pt}
+    \vspace{39.7pt}
 
     % Box 5: Maximum Independent Set & MDS
     \begin{posterbox}{5. Maximum Independent Set \& Dominating Set}
-        {\fontsize{11.5}{14.0}\selectfont \textbf{\color{subHeaderNavy}A. Structural Bounds on Distance Trees}}\par\vspace{3.5pt}
-        {\fontsize{9.6}{12.4}\selectfont
-        \begin{itemize}\setlength{\itemsep}{3.5pt}
+        {\fontsize{10.5}{13.0}\selectfont \textbf{\color{subHeaderNavy}A. Structural Bounds on Distance Trees}}\par\vspace{2.5pt}
+        {\fontsize{9.5}{12.4}\selectfont
+        \begin{itemize}\setlength{\itemsep}{3.2pt}
             \item \textbf{Lemma 3.11 (MIS Bounds):} For distance tree $T(G)$ of height $h$: $\lfloor h/2 \rfloor \le \alpha(G) \le h - 1$.
             \item \textbf{Theorem 3.12 (2-Approximation for MIS):} Selecting the rightmost vertex of alternate levels yields a 2-approximation of $\alpha(G)$ in $\mathcal{O}(h)$ time.
             \item \textbf{Theorem 3.14 (Minimum Dominating Set Bound):} $\gamma(G) \le \lceil (h-1)/2 \rceil$; for odd $h$, $\gamma(G) \le (h-1)/2$.
         \end{itemize}
         }
 
-        \vspace{7pt}
+        \vspace{6pt}
         \begin{subbox}
-            {\fontsize{10.5}{12.8}\selectfont \textbf{DP State Definition (Maximum Independent Set):}}\par\vspace{3.5pt}
-            {\fontsize{9.3}{12.0}\selectfont
-            $\bullet$ \textbf{State:} $DP[i][v] = $ size of maximum independent set ending at vertex $v \in L_i$.\\[2pt]
-            $\bullet$ \textbf{Level Global Best:} $BEST[i] = \max_{j \le i} \max_{u \in L_j} DP[j][u]$ (optimal MIS up to depth level $L_i$).\\[2pt]
+            {\fontsize{10.0}{12.2}\selectfont \textbf{DP State Definition (Maximum Independent Set):}}\par\vspace{2.5pt}
+            {\fontsize{9.2}{11.8}\selectfont
+            $\bullet$ \textbf{State:} $DP[i][v] = $ size of maximum independent set ending at vertex $v \in L_i$.\\[2.5pt]
+            $\bullet$ \textbf{Level Global Best:} $BEST[i] = \max_{j \le i} \max_{u \in L_j} DP[j][u]$ (optimal MIS up to depth level $L_i$).\\[2.5pt]
             $\bullet$ \textbf{Prefix Accumulator:} $PREFIX[i][k] = \max_{j \le k} DP[i][u_j]$ (prefix-max of level $L_i$ to query in $\mathcal{O}(1)$).
             }
         \end{subbox}
 
         \vspace{7pt}
-        \begin{minipage}[t]{0.57\linewidth}
+        \begin{minipage}[t]{0.58\linewidth}
             \begin{subbox}
-                {\fontsize{10.2}{12.5}\selectfont \textbf{Algorithm 1: MIS Dynamic Programming on $T(G)$}}\par\vspace{3pt}
-                {\fontsize{8.8}{11.4}\selectfont
+                {\fontsize{9.8}{12.0}\selectfont \textbf{Algorithm 1: MIS Dynamic Programming on $T(G)$}}\par\vspace{2.5pt}
+                {\fontsize{8.5}{10.8}\selectfont
                 \textbf{1:} $BEST[0] \leftarrow 0$; $DP[1][r] \leftarrow 1$; $BEST[1] \leftarrow 1$ \algstep{Base case at root $r$}\\
                 \textbf{2:} Construct $PREFIX[1]$ from $DP[1]$ \algstep{Initialize root prefix-max}\\
                 \textbf{3:} \textbf{for} $i = 2$ \textbf{to} $h$ \textbf{do} \algstep{Iterate distance levels top-down}\\
@@ -418,24 +418,24 @@
                 }
             \end{subbox}
             \vspace{4pt}
-            {\fontsize{9.0}{11.8}\selectfont
-            $\bullet$ \textbf{Exact Linear Complexity:} $\mathcal{O}(n)$ time, $\mathcal{O}(n)$ space; optimal without heavy search trees.\\[1.5pt]
+            {\fontsize{8.8}{11.5}\selectfont
+            $\bullet$ \textbf{Exact Linear Complexity:} $\mathcal{O}(n)$ time, $\mathcal{O}(n)$ space; optimal without heavy search trees.\\[2pt]
             $\bullet$ \textbf{Prefix Accumulation:} Eliminates interval trees, achieving instant $\mathcal{O}(1)$ predecessor queries.
             }
         \end{minipage}
         \hfill
-        \begin{minipage}[t]{0.41\linewidth}
+        \begin{minipage}[t]{0.40\linewidth}
             \centering
             \includegraphics[width=\linewidth, height=7.2cm, keepaspectratio]{poster/figures/fig_mis_dp.pdf}\par
-            \vspace{3pt}
-            {\centering {\fontsize{8.5}{10.2}\selectfont \color{textMuted} \textbf{Figure 4:} MIS DP transitions across levels.}\par}
+            \vspace{2pt}
+            {\centering {\fontsize{8.2}{9.8}\selectfont \color{textMuted} \textbf{Figure 4:} MIS DP transitions across levels.}\par}
         \end{minipage}
 
-        \vspace{7pt}
+        \vspace{6pt}
         \begin{highlightbox}
-            {\fontsize{10.5}{12.8}\selectfont \textbf{Algorithmic Hierarchy for MIS on Proper Interval Graphs:}}\par\vspace{3pt}
+            {\fontsize{10.0}{12.2}\selectfont \textbf{Algorithmic Hierarchy for MIS on Proper Interval Graphs:}}\par\vspace{2.5pt}
             {\fontsize{9.3}{12.0}\selectfont
-            \begin{itemize}\setlength{\itemsep}{3.0pt}
+            \begin{itemize}\setlength{\itemsep}{2.8pt}
                 \item \textbf{Fast 2-Approximation (Thm 3.12):} Runs in $\mathcal{O}(h)$ time by selecting rightmost alternate level vertices.
                 \item \textbf{Exact Linear DP (Thm 3.13):} Computes exact $\alpha(G)$ in optimal $\mathcal{O}(n)$ time and $\mathcal{O}(n)$ space.
                 \item \textbf{Witness Recovery:} Explicit independent set $\{v_1, \dots, v_\alpha\}$ recovered in $\mathcal{O}(\alpha(G))$ time via DP back-pointers.
@@ -456,28 +456,28 @@
     \begin{posterbox}{6. Experimental Evaluation \& Baseline Comparisons}
         \textbf{Experimental Methodology \& Benchmark Configuration:}
         Rigorous differential testing across \textbf{77 configurations} spanning \textbf{17 distinct graph families} (random interval graphs, dense/sparse models, linear chains, disjoint cliques, and adversarial tie-breaking graphs).
-        \begin{itemize}\setlength{\itemsep}{0.8pt}
+        \begin{itemize}\setlength{\itemsep}{1.5pt}
             \scriptsize
             \item \textbf{100\% Implementation Agreement:} Validated across 165 dynamic mutation steps against independent sweep-line and Bron-Kerbosch baselines.
             \item \textbf{Static Trade-off:} Sweep-line is faster for one-off full enumeration ($\approx 3\times$ constant factor); our distance tree produces \textbf{compact descriptors} and enables \textbf{instant dynamic updates}.
             \item \textbf{Dynamic Advantage:} Update latency is \textbf{$0.34 - 1.32\ \mu\text{s}$}, providing \textbf{$370\times$ to $912\times$ speedup} over full static recomputation.
         \end{itemize}
 
-        \vspace{1.5pt}
+        \vspace{2pt}
         \begin{minipage}[t]{0.485\linewidth}
             \centering
-            \includegraphics[width=\linewidth, height=6.2cm, keepaspectratio]{poster/figures/plot_static_scalability.pdf}
+            \includegraphics[width=\linewidth, height=5.6cm, keepaspectratio]{poster/figures/plot_static_scalability.pdf}
         \end{minipage}
         \hfill
         \begin{minipage}[t]{0.485\linewidth}
             \centering
-            \includegraphics[width=\linewidth, height=6.2cm, keepaspectratio]{poster/figures/plot_dynamic_speedup.pdf}
+            \includegraphics[width=\linewidth, height=5.6cm, keepaspectratio]{poster/figures/plot_dynamic_speedup.pdf}
         \end{minipage}
 
-        \vspace{1pt}
+        \vspace{1.5pt}
         {\fontsize{7.5}{9}\selectfont \color{textMuted} \textbf{Figure 5:} (Left) Static scaling up to $n=10^6$ showing $\mathcal{O}(n+m)$ vs exponential Bron-Kerbosch. (Right) Dynamic update latency ($0.34 - 1.32\ \mu\text{s}$) and speedup factor over full recomputation.}
 
-        \vspace{2.5pt}
+        \vspace{3pt}
         {\fontsize{8.2}{10.0}\selectfont
         \renewcommand{\arraystretch}{1.18}
         \begin{tabularx}{\linewidth}{@{}lrrrr@{}}
@@ -496,17 +496,17 @@
         }
     \end{posterbox}
 
-    \vspace{30pt}
+    \vspace{27.8pt}
     % Box 7: Break-Even Analysis
     \begin{posterbox}{7. Amortized Break-Even Analysis}
-        \begin{minipage}[c]{0.58\linewidth}
+        \begin{minipage}[c]{0.52\linewidth}
             \centering
-            \includegraphics[width=\linewidth, height=12.0cm, keepaspectratio]{poster/figures/plot_break_even.pdf}
+            \includegraphics[width=\linewidth, height=8.0cm, keepaspectratio]{poster/figures/plot_break_even.pdf}
             \vspace{2pt}
-            {\fontsize{8}{10}\selectfont \color{textMuted} \textbf{Figure 6:} Amortized crossover showing dynamic distance tree becoming faster than recomputation at $K^* = 4$.}
+            {\fontsize{7.5}{9}\selectfont \color{textMuted} \textbf{Figure 6:} Amortized crossover showing dynamic distance tree becoming faster than recomputation at $K^* = 4$.}
         \end{minipage}
         \hfill
-        \begin{minipage}[c]{0.405\linewidth}
+        \begin{minipage}[c]{0.46\linewidth}
             \begin{highlightbox}
                 \textbf{Amortized Break-Even Model:}
                 \begin{equation*}
@@ -522,14 +522,14 @@
         \end{minipage}
     \end{posterbox}
 
-    \vspace{33pt}
+    \vspace{26pt}
     % Box 8: Research Summary & Future Directions
     \begin{posterbox}{8. Key Contributions \& Future Directions}
         \vspace{2pt}
         \begin{minipage}[t]{0.485\linewidth}
             \textbf{\color{subHeaderNavy}Core Thesis Contributions:}
-            \begin{itemize}\setlength{\itemsep}{5.0pt}
-                \fontsize{8.6}{11.0}\selectfont
+            \begin{itemize}\setlength{\itemsep}{4.5pt}
+                \fontsize{8.8}{11.4}\selectfont
                 \item \textbf{Structural Foundation:} Characterized proper interval graphs via canonical distance trees; established level cliques (Thm 3.7) and maximal clique bijection (Thm 4.1, Lem 3.8).
                 \item \textbf{Dynamic Algorithms:} Designed sub-microsecond incremental ($\mathcal{O}(\log n)$, dual rep.) and decremental ($\le 3$ edits, Thm 4.4) clique maintenance.
                 \item \textbf{Optimization \& Bounds:} Formulated linear $\mathcal{O}(n)$ exact DP for MIS (Thm 3.13) and proved tight bounds for MIS (Lem 3.11) and MDS (Thm 3.14).
@@ -538,8 +538,8 @@
         \hfill
         \begin{minipage}[t]{0.485\linewidth}
             \textbf{\color{subHeaderNavy}Future Directions \& Applications:}
-            \begin{itemize}\setlength{\itemsep}{5.0pt}
-                \fontsize{8.6}{11.0}\selectfont
+            \begin{itemize}\setlength{\itemsep}{4.5pt}
+                \fontsize{8.8}{11.4}\selectfont
                 \item \textbf{Compiler Integration:} Dynamic register allocation in JIT compilers (LLVM/V8) for straight-line and streaming SSA blocks.
                 \item \textbf{Broader Classes:} Generalization of distance-tree invariants to circular-arc, permutation, and tolerance graphs.
                 \item \textbf{Weighted Cliques:} Extension of descriptor intervals to maximum weighted cliques in vertex-weighted proper interval graphs.
